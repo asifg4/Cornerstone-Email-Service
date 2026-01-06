@@ -1,0 +1,10 @@
+D:\Data\www\Projects\Upwork Projects\Matthew\email_service\CornerstoneEmailService\CornerstoneEmailService\bin\Debug\CornerstoneEmailService.exe.config
+D:\Data\www\Projects\Upwork Projects\Matthew\email_service\CornerstoneEmailService\CornerstoneEmailService\bin\Debug\CornerstoneEmailService.exe
+D:\Data\www\Projects\Upwork Projects\Matthew\email_service\CornerstoneEmailService\CornerstoneEmailService\bin\Debug\CornerstoneEmailService.pdb
+D:\Data\www\Projects\Upwork Projects\Matthew\email_service\CornerstoneEmailService\CornerstoneEmailService\bin\Debug\Dapper.dll
+D:\Data\www\Projects\Upwork Projects\Matthew\email_service\CornerstoneEmailService\CornerstoneEmailService\bin\Debug\Dapper.xml
+D:\Data\www\Projects\Upwork Projects\Matthew\email_service\CornerstoneEmailService\CornerstoneEmailService\obj\Debug\CornerstoneEmailService.csproj.AssemblyReference.cache
+D:\Data\www\Projects\Upwork Projects\Matthew\email_service\CornerstoneEmailService\CornerstoneEmailService\obj\Debug\CornerstoneEmailService.csproj.CoreCompileInputs.cache
+D:\Data\www\Projects\Upwork Projects\Matthew\email_service\CornerstoneEmailService\CornerstoneEmailService\obj\Debug\Cornerst.4BB392CA.Up2Date
+D:\Data\www\Projects\Upwork Projects\Matthew\email_service\CornerstoneEmailService\CornerstoneEmailService\obj\Debug\CornerstoneEmailService.exe
+D:\Data\www\Projects\Upwork Projects\Matthew\email_service\CornerstoneEmailService\CornerstoneEmailService\obj\Debug\CornerstoneEmailService.pdb
