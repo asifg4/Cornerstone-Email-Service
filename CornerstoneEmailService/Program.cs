@@ -15,6 +15,7 @@ using OfficeOpenXml;
 using System.ComponentModel;
 using System.Globalization;
 using OfficeOpenXml.FormulaParsing.Excel.Functions.DateTime;
+using System.Drawing;
 
 namespace CornerstoneEmailService
 {
@@ -1721,7 +1722,7 @@ namespace CornerstoneEmailService
             OnLogging("Start RunDailyLogisticsWithAttachments");
             try
             {
-                var query = "EXEC getDailyLogisticsWithAttachments";
+                var query = "EXEC check_service_get_logistics_daily";
                 OnLogging("Start Pulling data from DB using below query");
                 OnLogging(query);
                 var rawData = getDailyLogisticsWithAttachments(conn);
@@ -1729,7 +1730,7 @@ namespace CornerstoneEmailService
 
                 OnLogging("Information: pulls " + rawData.Count + " rows found.");
 
-                var toList = rawData.FirstOrDefault(s => !string.IsNullOrWhiteSpace(s.to_emails))?.to_emails;
+               var toList = rawData.FirstOrDefault(s => !string.IsNullOrWhiteSpace(s.to_emails))?.to_emails;
 
                 OnLogging("Information: email will sent to " + toList);
 
@@ -1999,6 +2000,7 @@ namespace CornerstoneEmailService
                 dt.Columns.Add("origin_reference_code", typeof(string));
                 dt.Columns.Add("ticket_no", typeof(decimal));
                 dt.Columns.Add("unload_sell_quantity", typeof(double));
+                dt.Columns.Add("ticket_percentage_split", typeof(double));
                 dt.Columns.Add("unload_date", typeof(DateTime));
 
                 // Fill DataTable
@@ -2020,6 +2022,7 @@ namespace CornerstoneEmailService
                             item.origin_reference_code,
                             item.ticket_no,
                             item.unload_sell_quantity.HasValue ? (object)Math.Round(item.unload_sell_quantity.Value, 5) : DBNull.Value,
+                            item.ticket_percentage_split.HasValue ? (object)Math.Round(item.ticket_percentage_split.Value, 5) : DBNull.Value,
                             item.unload_date.HasValue ? (object)item.unload_date.Value : DBNull.Value
                         );
                 }
@@ -2042,6 +2045,7 @@ namespace CornerstoneEmailService
             { "origin_reference_code", "Ref" },
             { "ticket_no", "Ticket No" },
             { "unload_sell_quantity", "Quantity" },
+            { "ticket_percentage_split", "Split %" },
             { "unload_date", "Unload Date" }
         };
 
@@ -2068,6 +2072,21 @@ namespace CornerstoneEmailService
                             ws.Cells[row, col].Value = dr[kv.Key];
                             col++;
                         }
+
+                        if (dr["ticket_percentage_split"] != DBNull.Value)
+                        {
+                            double qty = Convert.ToDouble(dr["ticket_percentage_split"]);
+
+                            if (qty < 100)
+                            {
+                                using (var range = ws.Cells[row, 1, row, headers.Count])
+                                {
+                                    range.Style.Fill.PatternType = OfficeOpenXml.Style.ExcelFillStyle.Solid;
+                                    range.Style.Fill.BackgroundColor.SetColor(Color.Yellow);
+                                }
+                            }
+                        }
+
                         row++;
                     }
 
